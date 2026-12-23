@@ -46,7 +46,7 @@ namespace HighPen
             tb.FontSize = FontSize;
             tb.AcceptsReturn = true;
             tb.Padding = new Thickness(6);
-            tb.BorderBrush = new SolidColorBrush(Theme.ParseColor(cfg.PenColor));
+            tb.BorderBrush = new SolidColorBrush(tools.VisiblePenColor(Theme.ParseColor(cfg.PenColor)));
             tb.BorderThickness = new Thickness(2);
             InkCanvas.SetLeft(tb, pos.X);
             InkCanvas.SetTop(tb, pos.Y);
@@ -79,7 +79,7 @@ namespace HighPen
 
         void Add(string text, Point pos)
         {
-            Color c = Theme.ParseColor(cfg.PenColor);
+            Color c = tools.VisiblePenColor(Theme.ParseColor(cfg.PenColor));
             Border b = new Border();
             b.Background = new SolidColorBrush(Color.FromArgb(0xEE, 255, 255, 255));
             b.BorderBrush = new SolidColorBrush(c);

@@ -167,7 +167,7 @@ namespace HighPen
         void ApplyPen()
         {
             if (tools.Highlighter) overlay.UseHighlighter(Theme.ParseColor(cfg.HighlightColor), cfg.HighlightSize);
-            else overlay.UsePen(Theme.ParseColor(cfg.PenColor), cfg.PenSize, cfg.Pressure);
+            else overlay.UsePen(tools.VisiblePenColor(Theme.ParseColor(cfg.PenColor)), cfg.PenSize, cfg.Pressure);
         }
 
         void ApplySpot()
@@ -308,10 +308,6 @@ namespace HighPen
         public void CycleBoard()
         {
             tools.CycleBoard();
-            // keep the pen visible against the board colour
-            System.Windows.Media.Color c = Theme.ParseColor(cfg.PenColor);
-            if (tools.Board == ToolState.BlackBoard && c == System.Windows.Media.Colors.Black) cfg.PenColor = "#FFFFFF";
-            else if (tools.Board == ToolState.WhiteBoard && c == System.Windows.Media.Colors.White) cfg.PenColor = "#000000";
             ApplyMode();
         }
 
