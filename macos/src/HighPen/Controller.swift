@@ -93,12 +93,12 @@ final class Controller: NSObject, NSApplicationDelegate, SettingsPanelDelegate {
 
         overlay.contentView = ink
         overlay.keyable = true // typing into a speech bubble
-        ink.bubbleStyle = { (Cfg.palette[Cfg.penColor], max(16, CGFloat(Cfg.penSize) * 4)) }
+        ink.bubbleStyle = { [unowned self] in (Cfg.palette[self.tools.visiblePenColor(Cfg.penColor)], max(16, CGFloat(Cfg.penSize) * 4)) }
         ink.onBubbleEnd = { [unowned self] in if self.tools.tool == .text { self.tools.tool = .pen; self.applyMode() } }
         ink.newStroke = { [unowned self] in
             self.tools.tool == .highlighter
                 ? Stroke(color: Cfg.palette[Cfg.highlightColor], width: Cfg.highlightSize, highlighter: true, pressure: false)
-                : Stroke(color: Cfg.palette[Cfg.penColor], width: Cfg.penSize, highlighter: false, pressure: Cfg.pressure && !self.tools.tool.isShape)
+                : Stroke(color: Cfg.palette[self.tools.visiblePenColor(Cfg.penColor)], width: Cfg.penSize, highlighter: false, pressure: Cfg.pressure && !self.tools.tool.isShape)
         }
         zoomer.onChange = { [unowned self] in self.applyZoomTransform() }
         zoomer.onStop = { [unowned self] in self.syncToolbar() }
@@ -219,8 +219,6 @@ final class Controller: NSObject, NSApplicationDelegate, SettingsPanelDelegate {
 
     func cycleBoard() {
         tools.cycleBoard()
-        Cfg.penColor = tools.visiblePenColor(Cfg.penColor)
-        settings.showPenColor(Cfg.penColor)
         applyMode()
     }
 

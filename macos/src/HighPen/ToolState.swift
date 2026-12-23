@@ -43,7 +43,8 @@ struct ToolState {
         if board != .screen { penMode = true; if tool == .eraser { tool = .pen } }
     }
 
-    // Keeps the pen visible against the board colour.
+    // Keeps the pen visible against the board colour. Only for drawing: the chosen colour in the settings
+    // stays as it is, so it comes back on the next page.
     func visiblePenColor(_ c: Int) -> Int {
         if board == .black && c == Cfg.black { return Cfg.white }
         if board == .white && c == Cfg.white { return Cfg.black }

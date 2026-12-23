@@ -1,3 +1,5 @@
+using System.Windows.Media;
+
 namespace HighPen
 {
     // Which tool is in use and which board is shown. Plain state with the toggle rules; whoever changes it
@@ -71,6 +73,15 @@ namespace HighPen
         {
             Board = (Board + 1) % OverlayWindow.PageCount;
             if (Board != NoBoard) { PenMode = true; Eraser = false; TextMode = false; }
+        }
+
+        // Keeps the pen visible against the board colour. Only for drawing: the chosen colour in the settings
+        // stays as it is, so it comes back on the next page.
+        public Color VisiblePenColor(Color c)
+        {
+            if (Board == BlackBoard && c == Colors.Black) return Colors.White;
+            if (Board == WhiteBoard && c == Colors.White) return Colors.Black;
+            return c;
         }
 
         // Leaving pen mode also drops the eraser, highlighter, shape, text mode and board.
